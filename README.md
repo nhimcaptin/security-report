@@ -2,7 +2,11 @@
 
 Skill cho Codex để tổng hợp kết quả rà soát bảo mật thành PDF tiếng Anh khổ A4 ngang. Mặc định chỉ xét mã nguồn và lịch sử Git. Skill hướng dẫn Codex xử lý bằng chứng. Script Python chỉ dựng PDF từ JSON đã lọc.
 
-## Cài đặt cá nhân
+## Cài bằng một câu trong Codex
+
+Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài skill và chạy thử PDF.
+
+## Cài đặt thủ công
 
 Cần Git, Python 3.10 trở lên và Codex. Thay <REPO_URL> bằng URL Git hoặc đường dẫn đến bản sao local. Dùng thư mục đích chưa tồn tại để giữ nguyên các skill đang cài.
 

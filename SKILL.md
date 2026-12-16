@@ -23,6 +23,6 @@ Respond in the user's language. Default to one English PDF following the Securit
 
 ## Deliver
 
-Read references/layout.md. Prepare sanitized UTF-8 JSON from reviewed evidence. Use scripts/render.py with Python and ReportLab. The renderer is independent of previous reports and scanner files. Keep all applicable columns, omit the package section in source-only mode, and never pad pages to a fixed count. For a non-English request translate labels as well as content using the headers override.
+Read references/layout.md. Prepare sanitized UTF-8 JSON from reviewed evidence. Use scripts/render.py with the Python interpreter inside this skill directory (.venv/Scripts/python.exe on Windows or .venv/bin/python on Unix) when present, otherwise use Python with ReportLab. The renderer is independent of previous reports and scanner files. Keep all applicable columns, omit the package section in source-only mode, and never pad pages to a fixed count. For a non-English request translate labels as well as content using the headers override.
 
 Verify extracted text, IDs, counts, scope, page breaks and legibility against the inputs. Inspect rendered previews including continuation pages. Check for secrets and stale names before sharing. Link the new PDF and summarize scope and any gaps. Do not send externally.
