@@ -4,7 +4,7 @@ Skill cho Codex để tổng hợp kết quả rà soát bảo mật thành PDF 
 
 ## Cài bằng một câu trong Codex
 
-Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài skill và chạy thử PDF.
+Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài skill, chạy thử PDF và tự cài bốn công cụ.
 
 ## Cài đặt thủ công
 
@@ -15,7 +15,7 @@ Cần Git, Python 3.10 trở lên và Codex. Thay <REPO_URL> bằng URL Git ho�
 ~~~powershell
 $skill = Join-Path $HOME ".codex/skills/security-report"
 git clone "<REPO_URL>" "$skill"
-python -m pip install -r "$skill/requirements.txt"
+python "$skill/install.py"
 ~~~
 
 ### Linux và macOS
@@ -23,8 +23,7 @@ python -m pip install -r "$skill/requirements.txt"
 ~~~sh
 skill="$HOME/.codex/skills/security-report"
 git clone "<REPO_URL>" "$skill"
-python3 -m venv "$skill/.venv"
-"$skill/.venv/bin/python" -m pip install -r "$skill/requirements.txt"
+python3 "$skill/install.py"
 ~~~
 
 Nếu đặt CODEX_HOME, thay $HOME/.codex bằng đường dẫn đó. Mở phiên Codex mới trong dự án cần đánh giá. Khi dùng môi trường ảo, yêu cầu Codex chạy trình dựng PDF với Python trong .venv.
@@ -36,7 +35,9 @@ $security-report Tạo báo cáo PDF cho nhánh hiện tại từ kết quả r�
 $security-report Tổng hợp bằng chứng có sẵn, bao gồm package.json, bỏ qua package-lock.json.
 ~~~
 
-- Công cụ kiểm tra được cung cấp riêng. Đặt Gitleaks, Opengrep, Trivy và OSV-Scanner trong PATH hoặc đặt biến SECURITY_TOOLS_DIR trỏ đến thư mục công cụ nội bộ. Chỉ cần công cụ phù hợp với phạm vi.
+- Bộ cài tải bản phát hành chính thức của [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1), [Opengrep](https://github.com/opengrep/opengrep/releases/tag/v2.1.0), [Trivy](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) và [OSV-Scanner](https://github.com/google/osv-scanner/releases/tag/v2.7.1). Phiên bản và SHA-256 được cố định trong tools.lock.json. Hỗ trợ Windows x64, Linux x64/ARM64 và macOS x64/ARM64. Đã kiểm thử thực tế trên Windows x64.
+- Các tệp tải về nằm trong .tools/cache và được kiểm tra lại khi cài lần sau. Bộ cài chỉ thay .tools/bin sau khi cả bốn công cụ vượt qua kiểm tra. Thư mục này do bộ cài quản lý, không lưu tệp cá nhân ở đó. Không cần sửa PATH. Skill ưu tiên SECURITY_TOOLS_DIR nếu được đặt, sau đó dùng .tools/bin/<tên>/<tên> (thêm .exe trên Windows), rồi mới tìm trong PATH.
+- Bộ cài kiểm tra phiên bản, không quét dự án hoặc tải trước cơ sở dữ liệu lỗ hổng và bộ quy tắc. Lần sử dụng đầu tiên có thể cần thêm dữ liệu.
 - Trình dựng PDF tự tìm Calibri trên Windows và DejaVu Sans trên Linux. Có thể đặt REPORT_FONT_REGULAR và REPORT_FONT_BOLD trỏ tới hai tệp TTF có hỗ trợ ngôn ngữ báo cáo.
 - Xem [định dạng JSON và các cột](references/layout.md). Chạy từ thư mục skill với Python đã cài ReportLab.
 
@@ -48,7 +49,7 @@ python scripts/render.py input.json output.pdf
 
 ## Cập nhật
 
-Trong thư mục skill đã clone, chạy git pull --ff-only rồi cài lại requirements.txt nếu phụ thuộc thay đổi. Mở phiên Codex mới để nhận bản cập nhật.
+Trong thư mục skill đã clone, chạy git pull --ff-only rồi chạy lại install.py. Mở phiên Codex mới để nhận bản cập nhật.
 
 ## Bảng XSS
 

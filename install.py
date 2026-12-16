@@ -8,17 +8,20 @@ import sys
 import tempfile
 import venv
 
+from tool_setup import install_tools, releases
+
 if sys.version_info < (3, 10):
     raise SystemExit("Python 3.10+ is required.")
 
 source = Path(__file__).resolve().parent
 home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
 dest = home / "skills" / "security-report"
-files = ("SKILL.md", "agents/openai.yaml", "references/layout.md",
+files = ("tool_setup.py", "tools.lock.json", "SKILL.md", "agents/openai.yaml", "references/layout.md",
          "scripts/render.py", "requirements.txt", "install.py", "readme.txt", "README.md")
 for name in files:
     if not (source / name).is_file():
         raise SystemExit(f"Missing source file: {name}")
+items = releases(source)
 if dest.is_symlink():
     raise SystemExit(f"Refusing to replace a symbolic link: {dest}")
 if dest.exists() and dest.resolve() != source:
@@ -50,4 +53,5 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([str(python), str(dest / "scripts/render.py"), str(inp), str(out)], check=True)
     if not out.read_bytes().startswith(b"%PDF-"):
         raise SystemExit("PDF test failed.")
-print(f"OK: security-report installed and PDF test passed. Python: {python}")
+install_tools(dest, items)
+print(f"OK: security-report installed, four tools verified and PDF test passed. Python: {python}")
