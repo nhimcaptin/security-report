@@ -45,7 +45,7 @@ $security-report Tổng hợp bằng chứng có sẵn, bao gồm package.json, 
 python scripts/render.py input.json output.pdf
 ~~~
 
-Khi dùng skill, Codex lưu PDF trực tiếp vào D:\PDF và tạo thư mục nếu cần. Trên máy không dùng Windows hoặc không có ổ D ghi được, thư mục mặc định là ~/Documents/PDF. Bạn có thể chỉ định nơi lưu khác. Tên báo cáo gồm dự án, nhánh và mã commit ngắn. Nếu trùng tên, Codex thêm thời gian để giữ bản cũ. Tệp tạm và dữ liệu rà soát được lưu riêng.
+Khi dùng skill, Codex lưu PDF trực tiếp vào D:\PDF và tạo thư mục nếu cần. Trên máy không dùng Windows hoặc không có ổ D ghi được, thư mục mặc định là ~/Documents/PDF. Bạn có thể chỉ định nơi lưu khác. Tên PDF trùng tên thư mục gốc dự án, ví dụ bup-summary-spfx.pdf. Khi xuất lại, Codex lưu bản trước vào archive/<thời gian>/ với cùng tên tệp. Tệp tạm và dữ liệu rà soát được lưu riêng.
 
 Khi chạy render.py thủ công, đường dẫn PDF đầu ra phải chưa tồn tại. Chỉ dùng JSON đã loại bỏ thông tin bí mật. Lưu kết quả rà soát bên ngoài repo. Không commit tệp chứa dữ liệu khách hàng, khóa hoặc thông tin xác thực.
 
