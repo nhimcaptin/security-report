@@ -11,7 +11,7 @@ from reportlab.platypus import SimpleDocTemplate,Paragraph,LongTable,TableStyle,
 sections={
 'summary':([148,182,182,218],7.68,'Assessment metric|Source code|Scope / Details|Notes and recommendations'),
 'priorities':([148,182,182,218],7.68,''),
-'findings':([17,51,23,37,62,101,90,62,147,135],5.04,'No.|Project|ID|Severity|Category|Finding|Location (file / line)|Detection method|Description and impact|Remediation'),
+'findings':([17,51,23,37,62,101,90,62,147,135],7.2,'No.|Project|ID|Severity|Category|Finding|Location (file / line)|Detection method|Description and impact|Remediation'),
 'xss':([55,170,38,62,95,135,175],7,'XSS ID|Repository-relative file|Line|Severity|Evidence / Status|Risk and rationale|Remediation and verification'),
 'secrets':([62,82,76,131,27,90,110,155],6.12,'Project|Detection source|Secret type / Rule|File|Line|Commit / Git status|Value (redacted)|Required action'),
 'packages':([56,43,56,87,56,37,118,81,43,143],5.52,'Project|Tool|Lockfile|Package|Current version|Severity|CVSS / Sample CVEs|Fixed version|CVE count|Short description'),
@@ -74,7 +74,7 @@ def main(src,dst):
                           colWidths=[sum(widths)], style=[('BACKGROUND',(0,0),(-1,-1),HexColor('#10182C'))]),
                           Spacer(1,5), para(note,8), Spacer(1,9)])
         elif rows and story:
-            story.append(PageBreak())
+            story.append(Spacer(1,16) if key in ('priorities','findings') else PageBreak())
         if not rows: continue
         if key=='summary':
             story.extend([LongTable([[para(data['title'],10.8,True,'#FFFFFF')]],colWidths=[730],style=[('BACKGROUND',(0,0),(-1,-1),HexColor('#10182C')),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]),Spacer(1,4),para(data['subtitle'],7.68),Spacer(1,10)])
