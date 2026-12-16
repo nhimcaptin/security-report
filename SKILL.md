@@ -21,6 +21,14 @@ Respond in the user's language. Default to one English PDF following the Securit
 - Group by root cause. Give each finding an ID, severity, evidence, likely impact, remediation and verification step. Use the same ID for supporting locations. Do not sum overlapping results. Distinguish proposed deadlines from verified status. Mark untested deployment controls as unassessed.
 - If the user requests package.json only, consider direct dependencies and devDependencies separately. Use available advisory metadata and npm SemVer semantics. Distinguish exact, whole-range and partial matches. Preserve ^, ~ and prereleases. Never infer installed versions. Do not reuse lockfile results. When lockfile analysis is explicitly requested, separate direct, transitive and development scope as supported. Reconcile aliases by package and version. Count unique CVEs separately from GHSA-only records. Report missing CVSS and fixes explicitly.
 
+## Dedicated XSS section
+
+Always include a separate Cross-site scripting (XSS) review in all scopes, even when dependencies are excluded. Use only verified locations from supplied or authorized defensive review evidence for the recorded snapshot. Never infer exploitability from HTML rendering alone.
+
+- Populate xss according to references/layout.md. Use one row per distinct repository-relative file and positive line number. Preserve every location, including multiple lines per file. Merge overlapping tool and manual evidence at the same location. Do not collapse detail into a generic finding.
+- Give each row its own ID, severity and rationale, status, specific fix and verification step. Distinguish confirmed, potential and unverified evidence. Use UNRATED when impact cannot be assessed. Never inherit the overall project rating automatically.
+- Reconcile unique locations and files with the evidence. Reference the section from findings and actions without counting rows again. With no rows, supply xss_note distinguishing a completed review with no reported matches from missing coverage. Never reuse counts or paths from an earlier branch.
+
 ## Deliver
 
 Read references/layout.md. Prepare sanitized UTF-8 JSON from reviewed evidence. Use scripts/render.py with the Python interpreter inside this skill directory (.venv/Scripts/python.exe on Windows or .venv/bin/python on Unix) when present, otherwise use Python with ReportLab. The renderer is independent of previous reports and scanner files. Keep all applicable columns, omit the package section in source-only mode, and never pad pages to a fixed count. For a non-English request translate labels as well as content using the headers override.
