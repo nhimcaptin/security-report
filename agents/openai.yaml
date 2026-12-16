@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Report"
+  short_description: "Prepare branch-specific security reports as English PDFs"
+  default_prompt: "Use $security-report to prepare an English source-only security PDF for the current Git branch."
