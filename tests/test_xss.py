@@ -39,9 +39,12 @@ class XssTests(unittest.TestCase):
 
     def test_missing_evidence(self):
         del self.data['xss']
-        self.assertIn('status unknown', ''.join(self.render()))
+        self.assertNotIn('Cross-site scripting', ''.join(self.render()))
         self.data.update(xss=[], xss_note='Review completed with no reported matches.')
-        self.assertIn(self.data['xss_note'], ''.join(self.render()))
+        self.data['summary'].append(['XSS', 'Reviewed', 'Manual', self.data['xss_note']])
+        pages = self.render()
+        self.assertIn(self.data['xss_note'], pages[0])
+        self.assertNotIn('Cross-site scripting', ''.join(pages))
 
     def test_reject_invalid_rows(self):
         row = self.data['xss'][0]

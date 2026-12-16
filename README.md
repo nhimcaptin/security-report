@@ -53,6 +53,6 @@ Trong thư mục skill đã clone, chạy git pull --ff-only rồi chạy lại 
 
 ## Bảng XSS
 
-Báo cáo có trang XSS riêng trong mọi phạm vi. Mỗi dòng mã cần rà soát có một hàng gồm mã tham chiếu, đường dẫn tệp, số dòng, mức độ, bằng chứng và trạng thái, lý do đánh giá, cách sửa và kiểm tra lại. Khi không đủ bằng chứng để xếp mức độ, bảng ghi UNRATED.
+Chỉ tạo trang XSS khi có vị trí cần liệt kê. Nếu không có, ghi trạng thái đánh giá trong bảng tổng quan. Mỗi dòng mã cần rà soát có một hàng gồm mã tham chiếu, đường dẫn tệp, số dòng, mức độ, bằng chứng và trạng thái, lý do đánh giá, cách sửa và kiểm tra lại. Khi không đủ bằng chứng để xếp mức độ, bảng ghi UNRATED.
 
 Xem mẫu trong references/layout.md. Để kiểm thử trình dựng PDF, cài thêm PyMuPDF trong môi trường phát triển rồi chạy python tests/test_xss.py.

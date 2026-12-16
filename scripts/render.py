@@ -69,6 +69,8 @@ def main(src,dst):
         rows=data.get(key,[])
         if key == 'xss':
             note = xss_summary(data)
+            if not rows:
+                continue
             title = data.get('xss_title') or 'Cross-site scripting (XSS) review'
             story.extend([PageBreak(), LongTable([[para(title,10.8,True,'#FFFFFF')]],
                           colWidths=[sum(widths)], style=[('BACKGROUND',(0,0),(-1,-1),HexColor('#10182C'))]),
