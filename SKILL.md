@@ -10,7 +10,7 @@ Respond in the user's language. Default to one English PDF following the Securit
 ## Establish provenance
 
 1. Record local date, repository name, branch, full HEAD and worktree state with git status -sb and git rev-parse HEAD. Label detached HEAD and local changes. Never switch branches automatically.
-2. Use a new output directory outside the repo under Documents, identified by project, sanitized branch, short SHA, scope and timestamp. Keep earlier reports intact.
+2. Save final PDFs directly in D:\PDF unless the user specifies another location. Create the directory if missing. On non-Windows systems or when drive D: is missing or not writable, default to ~/Documents/PDF and report the actual path. Use a sanitized project, branch and short SHA in the filename. Append a timestamp on collision and never overwrite an earlier report. Keep temporary files, JSON, evidence and previews outside the repository and separate from the PDF destination.
 3. Match each input to this snapshot. A branch change requires fresh evidence. For a translation or formatting request, reuse verified results and the original assessment date. Recheck HEAD and worktree before delivery.
 4. For authorized defensive checks, look for local tools first under SECURITY_TOOLS_DIR if explicitly configured, then relative to this skill at .tools/bin/<name>/<name> (add .exe on Windows), then on PATH. Use local, trusted rule sets and offline data where available. Never upload source, credentials or private package names. Do not install project dependencies, run project scripts, test live keys or exploit findings. If evidence is unavailable, report the gap. Never invent results.
 
