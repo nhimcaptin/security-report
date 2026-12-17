@@ -3,13 +3,14 @@ import argparse
 import json
 from pathlib import Path
 import re
-import auto_ocr
 import textwrap
 import subprocess
+import auto_ocr
+import evidence
+from evidence import LEVELS
 from ocr_html import read, match
 
 BASE=Path(__file__).resolve().parents[1]
-LEVELS=['CRITICAL','HIGH','MEDIUM','LOW','UNRATED']
 SECRET=re.compile(r'(?i)-----BEGIN [\w ]*PRIVATE KEY|(?:api[\s_-]?key|password|secret(?:key)?|token|authorization)["\s\x27]*[:=]\s*["\x27]?[^\s]{6,}|\b(?:AKIA[A-Z0-9]{16}|gh[pousr]_\w{20,}|sk-[\w-]{16,}|Bearer\s+\S{10,})')
 def clean(x):
     text=str(x or '').strip()
@@ -40,8 +41,7 @@ def combine(data,raw,include,imported):
         raise ValueError('Packages excluded from source-only review')
     cards=[]
     def add(ref,level,cat,title,path,source,body,fix,before='',after=''):
-        level=str(level).upper()
-        if level not in LEVELS:level='UNRATED'
+        level=evidence.severity(level)
         row=dict(zip(['id','severity','category','title','location','source','body','fix','before','after'],
                      map(clean,[ref,level,cat,title,path,source,body,fix,before,after])))
         if after and not SECRET.search(before+chr(10)+after):
@@ -57,7 +57,12 @@ def combine(data,raw,include,imported):
         add(f'P-{n:03}',l,'Dependencies',pkg+' '+v,file,tool,ids+' / '+desc,'Fixed releases: '+fix)
     seen=set()
     counts={'OpenCodeReview':0,'Local review':0}
-    for source,c in [('OpenCodeReview',c) for c in raw]+[('Local review',c) for c in local]:
+    def order(c):
+        return (c['path'].replace(chr(92),'/'), int(c['start_line']),
+                LEVELS.index(evidence.severity(c.get('severity'))), json.dumps(c,sort_keys=True))
+    reviews = [('OpenCodeReview',c) for c in sorted(raw,key=order)]
+    reviews.extend(('Local review',c) for c in sorted(local,key=order))
+    for source,c in reviews:
         path=c['path'].replace(chr(92),'/')
         if path.split('/')[-1].lower() in ('package.json','package-lock.json') and data.get('scope','source')=='source':continue
         if path.lower().endswith(('.scss','.less','.css')):continue
@@ -68,7 +73,7 @@ def combine(data,raw,include,imported):
         loc=f'{path}:{start}'+(f'-{end}' if end!=start else '')
         body=clean(c['content'])
         if not body:raise ValueError('OCR comment has no content')
-        key=(source,loc,body,c.get('suggestion_code'))
+        key=(source,loc,' '.join(body.split()))
         if key in seen:continue
         seen.add(key)
         counts[source]+=1
@@ -105,8 +110,11 @@ def main():
     name=data['project']
     if not re.fullmatch(r'[\w][\w. -]*',name):cli.error('Use a simple project folder name')
     live = bool(a.repo and not (a.offline or a.session or a.comments or a.ocr_html))
+    root = a.repo.resolve() if a.repo else None
+    if root:
+        evidence.verify(data, root)
+    data = evidence.normalize(data, root)
     if live:
-        if a.repo.resolve().name!=name:cli.error('Project name must match --repo')
         raw,status,verified=auto_ocr.run(a.repo.resolve(),SECRET)
     elif a.ocr_html:
         project,raw=read(a.ocr_html)
@@ -126,6 +134,19 @@ def main():
     if live:
         model['note']=status+' '+model['note'].replace('No verified OpenCodeReview session. ','')
         print(status)
+    if root:
+        model['snapshot'] = data['snapshot']
+        snap = model['snapshot']
+        print('Snapshot:', snap['branch'], snap['head'], 'dirty' if snap['dirty'] else 'clean', snap['state'])
+    coverage = data.get('coverage', {})
+    for key in evidence.SOURCES:
+        state = coverage.get(key,'missing')
+        if state not in ('complete','partial','missing','failed','skipped'):
+            cli.error('Invalid coverage status for '+key)
+        print(key, state)
+    print('Evidence counts:', json.dumps(evidence.counts(data, model['cards']),sort_keys=True))
+    if root:
+        evidence.verify(data, root)
     a.output.mkdir(parents=True,exist_ok=True)
     html=a.output/(name+'.html')
     if html.exists():raise FileExistsError('Use a fresh staging folder')

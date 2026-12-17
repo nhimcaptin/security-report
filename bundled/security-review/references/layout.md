@@ -1,6 +1,12 @@
 # HTML input contract
 
-Use UTF-8 JSON. See ocr.md for invocation.
+Use UTF-8 JSON. See ocr.md for invocation. For a repository run, extend the fresh document created by evidence.py rather than replacing it with the example below. Keep snapshot fields unchanged. Set coverage for working_tree, history, opengrep, xss and local_review independently. Missing and failed sources must be reported in chat.
+
+Counting rules
+- Secrets use Working tree or the original commit hash. History commits must be reachable from HEAD. Each rule, revision, relative path and line produces one UNRATED evidence row. Avoid free text. Legacy Gitleaks groups accept a single hyphenated rule in the title and pipe-separated file:line entries with a hash for each history entry.
+- XSS uses one location per path and line. Reconcile overlapping evidence before submission. Duplicate rows retain the highest supplied recognized severity and a deterministic tie break. No separate aggregate XSS or Gitleaks card.
+- Other findings use unique IDs. Comments use source, location range and whitespace-normalized observation. Sort by location and use the highest supplied level for duplicate observations. CRITICAL, HIGH, MEDIUM and LOW are case-insensitive. Missing and unknown values become UNRATED.
+- Counts include evidence rows. They are not a vulnerability count. No severity is inferred from an absent scanner result.
 
 Use this synthetic example as a schema. Replace all content with verified data. All table rows are arrays in the header order below. Use short plain text with no markup. For a clean assessment give explicit coverage and limitations. Leave unsupported sections empty.
 

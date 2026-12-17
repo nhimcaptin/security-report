@@ -9,10 +9,16 @@ Respond in the user's language. Produce one offline English HTML file only, with
 
 ## Establish provenance
 
-1. Record Git root, branch, full HEAD, local date and dirty state. Never switch branches automatically.
+1. Never switch branches. Start every run in a new directory outside the project. Run python scripts/evidence.py PROJECT_ROOT INPUT.json before collecting evidence. Use absolute paths. Preserve its full HEAD, branch, date and worktree state. Never reuse a previous report, cache, temp JSON or review comments implicitly, even at the same HEAD. Do not copy snapshot fields onto old data. For explicitly requested imports confirm original provenance first. Abort on snapshot mismatch and restart with a fresh input.
 2. Stage in a fresh temporary folder. Create the destination directory if needed. After validation archive any old HTML under D:\Report-html\archive\<timestamp> then publish D:\Report-html\<project-folder>.html. Use ~/Documents/Report-html when D: is unavailable.
 3. Match each input to this snapshot. A branch change requires fresh evidence. For a translation or formatting request, reuse verified results and the original assessment date. Recheck HEAD and worktree before delivery.
 4. For authorized defensive checks, look for local tools under SECURITY_TOOLS_DIR, the sibling security-report/.tools/bin directory or PATH. Use local, trusted rule sets and offline data where available. Only the explicitly enabled server review below may transmit eligible source. Never upload credentials or private package names. Do not install project dependencies, run project scripts, test live keys or exploit findings. If evidence is unavailable, report the gap. Never invent results.
+
+## Consistent inputs and counts
+
+Follow references/layout.md. Use only redacted evidence supplied for this snapshot. No prior result is a substitute for missing evidence. For each source record complete, partial, missing, skipped or failed in coverage. Complete means the agreed scope was fully checked even if zero rows resulted. Missing never means zero findings. Keep tool versions, rule set identifiers, file counts and exclusions in the run notes. Relay the printed status, commit and counts in chat. Keep the HTML free of a scope footer. Compare runs only with matching snapshots, coverage and tool settings.
+Use one structured secrets row per rule, path, line and revision. Use one xss row per path and line. Never add aggregate findings for these rows. Reserve findings for other independent root causes. Do not count source evidence as unique vulnerabilities. Never infer severity from a tool name.
+Use the same manual quality checklist on each run. Inventory eligible tracked and unignored source files in repository-relative path order. Review functional edge cases, state updates, async cleanup, ordering, repeated work, maintainability and regression tests. Record reviewed files and skipped checks. Only mark complete if the entire scope was covered. Use one comment per distinct issue and range. Do not target a quota or copy earlier suggestions.
 
 ## Review and reconcile
 
@@ -27,7 +33,7 @@ Include a separate Cross-site scripting (XSS) review only when there are locatio
 
 - Populate xss according to references/layout.md. Use one row per distinct repository-relative file and positive line number. Preserve every location, including multiple lines per file. Merge overlapping tool and manual evidence at the same location. Do not collapse detail into a generic finding.
 - Give each row its own ID, severity and rationale, status, specific fix and verification step. Distinguish confirmed, potential and unverified evidence. Use UNRATED when impact cannot be assessed. Never inherit the overall project rating automatically.
-- Reconcile unique locations and files with the evidence. Reference the section from findings and actions without counting rows again. With no rows, omit the page and include a brief summary row distinguishing a completed review with no reported matches from missing coverage. Never reuse counts or paths from an earlier branch.
+- Reconcile unique locations and files with the evidence. Do not create a summary card for these locations. With no rows, omit the page and include a brief summary row distinguishing a completed review with no reported matches from missing coverage. Never reuse counts or paths from an earlier branch.
 
 ## Mandatory code quality review and merge
 

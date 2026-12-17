@@ -14,6 +14,10 @@ Mỗi PDF mang tên thư mục gốc dự án. Bản QA mới thay bản QA cũ 
 
 Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài cả ba skill và bốn công cụ, rồi kiểm tra HTML và hai PDF trên một dự án Git tạm.
 
+## So sánh kết quả HTML giữa các máy
+
+Mỗi lần chạy tạo đầu vào mới bằng `scripts/evidence.py` trong skill security-review. Trình dựng kiểm tra nhánh, commit và trạng thái tệp trước và sau khi review. Kết quả cũ không tự được nhập lại. Xem [quy tắc đếm](bundled/security-review/references/layout.md). Các vị trí bằng chứng được đếm riêng. Thiếu dữ liệu không đồng nghĩa với không có lỗi. So sánh cùng nguồn bằng chứng và cùng cấu hình công cụ. Nhận xét AI có thể khác giữa các lần chạy.
+
 ## OpenCodeReview trên server
 
 Skill HTML hoạt động ngay với dữ liệu có sẵn. Bộ cài chung không cài OpenCodeReview CLI hay cấu hình 9Router. Sau khi quản trị viên cấu hình và kiểm tra CLI trên máy chạy skill, đặt `SECURITY_REVIEW_OCR=1` trong môi trường chạy Codex để bật review tự động. Chỉ bật cho dự án được phép gửi mã tới nhà cung cấp đã chọn. Xem [hướng dẫn server](bundled/security-review/readme.txt).

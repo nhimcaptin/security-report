@@ -20,7 +20,7 @@ review = dest.parent / "security-review"
 review_bundle = Path("bundled/security-review")
 review_files = ("SKILL.md.in", "agents/openai.yaml", "assets/viewer.html",
                 "references/demo-comments.json", "references/demo.json", "references/layout.md",
-                "references/ocr.md", "scripts/auto_ocr.py", "scripts/install_ocr.py",
+                "references/ocr.md", "scripts/evidence.py", "scripts/auto_ocr.py", "scripts/install_ocr.py",
                 "scripts/ocr_html.py", "scripts/review.py", "readme.txt", "requirements.txt")
 bundle = Path("bundled/security-retest")
 qa_files = ("SKILL.md.in", "agents/openai.yaml", "references/criteria.md",

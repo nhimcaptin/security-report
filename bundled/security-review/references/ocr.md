@@ -2,7 +2,12 @@
 
 For server setup see ../readme.txt. With --repo and SECURITY_REVIEW_OCR=1 the default run uses the CLI profile of the running account. No URL, key or model is bundled. Explicit imports or --offline bypass the live scan. The disposable Git snapshot contains eligible tracked and unignored untracked source files, including local edits. It excludes npm manifests, styles, hidden paths, generated directories, non-UTF8 files, files above 1 MB and likely secret matches. This is a heuristic filter. Review the output before sharing. Counts refer to the selected files, not the full repository. Only live suggestions with matching source excerpts are displayed automatically. Check the status in the HTML and perform local review when unavailable. Use sanitized security-report JSON in references/layout.md format with a project field. Use a fresh output directory on each run. Python 3.10+ standard library only. HTML uses no external libraries or server.
 
+    python scripts/evidence.py PROJECT_ROOT INPUT.json
+    # Populate the new file with matching evidence and coverage before rendering.
     python scripts/review.py INPUT.json STAGE --repo PROJECT_ROOT
+
+Use the same initialized input for the alternate commands below when passing --repo. Rerun with --offline in a fresh stage if a provider failure requires adding manual comments. Never silently import cached comments.
+
     python scripts/review.py INPUT.json STAGE --ocr-html EXPORT.html --repo PROJECT_ROOT
     python scripts/review.py INPUT.json STAGE --repo PROJECT_ROOT --session SESSION_ID
     python scripts/review.py INPUT.json STAGE --comments APPROVED.json --approved-diffs
