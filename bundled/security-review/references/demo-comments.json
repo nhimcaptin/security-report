@@ -1,0 +1,21 @@
+[
+  {
+    "path": "src/views/Users.tsx",
+    "start_line": 18,
+    "end_line": 18,
+    "category": "maintainability",
+    "severity": "medium",
+    "content": "Use a stable key for each row. Index keys can mix up local state when the list is sorted.",
+    "existing_code": "users.map((user, i) => (\n  <Row key={i} user={user} />\n))",
+    "suggestion_code": "users.map(user => (\n  <Row key={user.id} user={user} />\n))"
+  },
+  {
+    "path": "src/format.ts",
+    "start_line": 6,
+    "category": "bug",
+    "severity": "high",
+    "content": "Keep zero as a valid quantity. Only use the default when the input is missing.",
+    "existing_code": "const quantity = count || 1;",
+    "suggestion_code": "const quantity = count ?? 1;"
+  }
+]

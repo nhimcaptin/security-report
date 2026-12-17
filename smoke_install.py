@@ -1,4 +1,4 @@
-"""Check the two installed skills together using a disposable Git project."""
+"""Check the three installed skills together using a disposable Git project."""
 import json
 from pathlib import Path
 import subprocess
@@ -8,11 +8,19 @@ import tempfile
 import pymupdf
 
 
-def smoke(report, qa):
+def smoke(report, qa, html_skill):
     sys.path.insert(0, str(qa / "scripts"))
     import retest
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
+        samples = html_skill / "references"
+        stage = work / "html"
+        subprocess.run([sys.executable, "-B", str(html_skill / "scripts/review.py"),
+                        str(samples / "demo.json"), str(stage), "--comments",
+                        str(samples / "demo-comments.json"), "--approved-diffs"], check=True)
+        html = (stage / "example-dashboard.html").read_text(encoding="utf-8")
+        if "OCR-001" not in html or "count ?? 1" not in html or "__MODEL__" in html:
+            raise RuntimeError("Missing HTML issue or suggested code")
         project = work / "example"
         project.mkdir()
 

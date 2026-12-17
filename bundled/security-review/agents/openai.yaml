@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security & Code Review"
+  short_description: "Combine security evidence and OpenCodeReview in offline HTML"
+  default_prompt: "Use $security-review to review application logic, performance and security in one offline HTML file with suggested changes."

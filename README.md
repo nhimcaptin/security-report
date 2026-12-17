@@ -1,17 +1,22 @@
-# Security Report và Security Retest
+# Security Report, Security Retest và Security Review
 
-Một lần chạy install.py cài hai skill Codex vào hai thư mục riêng trong CODEX_HOME/skills. Hai skill dùng chung Python trong security-report/.venv.
+Một lần chạy install.py cài ba skill Codex vào ba thư mục riêng trong CODEX_HOME/skills. Hai skill PDF dùng chung Python trong security-report/.venv.
 
 | Skill | Công việc | Đầu ra mặc định |
 |---|---|---|
 | $security-report | Tổng hợp đánh giá ban đầu, mặc định chỉ xét mã nguồn và lịch sử Git | D:\PDF |
 | $security-retest | Đọc lại tệp hiện tại và đối chiếu từng lỗi với PDF gốc | D:\PDF-TEST |
+| $security-review | Tổng hợp bằng chứng và nhận xét về chất lượng mã, kèm đề xuất sửa | D:\PDF\<project>.html |
 
 Mỗi PDF mang tên thư mục gốc dự án. Bản QA mới thay bản QA cũ sau khi kiểm tra. Bản gốc vẫn được giữ riêng. Nếu không có ổ D khả dụng, dùng PDF và PDF-TEST trong Documents. Không kết luận đã sửa chỉ vì mã nguồn thay đổi. Tester cần cung cấp bằng chứng kiểm thử tương ứng.
 
 ## Cài bằng một câu trong Codex
 
-Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài cả hai skill và bốn công cụ, rồi kiểm tra hai PDF trên một dự án Git tạm.
+Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài cả ba skill và bốn công cụ, rồi kiểm tra HTML và hai PDF trên một dự án Git tạm.
+
+## OpenCodeReview trên server
+
+Skill HTML hoạt động ngay với dữ liệu có sẵn. Bộ cài chung không cài OpenCodeReview CLI hay cấu hình 9Router. Sau khi quản trị viên cấu hình và kiểm tra CLI trên máy chạy skill, đặt `SECURITY_REVIEW_OCR=1` trong môi trường chạy Codex để bật review tự động. Chỉ bật cho dự án được phép gửi mã tới nhà cung cấp đã chọn. Xem [hướng dẫn server](bundled/security-review/readme.txt).
 
 ## Cài đặt thủ công
 

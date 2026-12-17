@@ -1,0 +1,59 @@
+{
+  "title": "EXAMPLE DASHBOARD / REVIEW DEMO",
+  "subtitle": "DEMO ONLY   |   Synthetic review   |   No project source",
+  "scope": "source",
+  "summary": [
+    [
+      "Scope",
+      "Source and Git history",
+      "Static review",
+      "Deployment not assessed"
+    ]
+  ],
+  "priorities": [
+    [
+      "Immediate priorities",
+      "Review open alerts",
+      "Confirm ownership",
+      "Record verification results"
+    ]
+  ],
+  "findings": [
+    [
+      "1",
+      "Example",
+      "R-01",
+      "LOW",
+      "Review",
+      "Pending review",
+      "example.ts:1",
+      "Manual",
+      "Impact unverified",
+      "Review with the maintainer"
+    ]
+  ],
+  "xss": [
+    [
+      "XSS-001",
+      "src/Example.tsx",
+      21,
+      "UNRATED",
+      "Manual review, unverified",
+      "HTML rendering reported. Input trust is unknown.",
+      "Render plain text if markup is unnecessary. Verify that the text displays literally."
+    ]
+  ],
+  "secrets": [],
+  "packages": [],
+  "actions": [
+    [
+      "1",
+      "Next review",
+      "Example",
+      "Review R-01",
+      "Document the outcome",
+      "Unverified"
+    ]
+  ],
+  "project": "example-dashboard"
+}
