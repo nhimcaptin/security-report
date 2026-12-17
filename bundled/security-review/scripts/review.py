@@ -83,9 +83,8 @@ def combine(data,raw,include,imported):
         fix='Review the proposed change and run the relevant regression tests.' if new else 'Review the comment with the file owner and verify the change with a regression test.'
         add(ref,c.get('severity'),cat,title,loc,source,body,clean(c.get('fix') or fix),old,new)
     note=(str(counts['OpenCodeReview'])+' OpenCodeReview comments.' if imported else 'No verified OpenCodeReview session.')+' '+str(counts['Local review'])+' local review comments.'
-    data['summary'].append(['Code review',note,'Static review','Suggestions require review and testing.'])
     cards.sort(key=lambda r:(0 if r['source']=='OpenCodeReview' else 1 if r['source']=='Local review' else 2, LEVELS.index(r['severity'])))
-    return dict(project=data['project'],branch=data.get('branch'),date=data.get('date'),subtitle=data['subtitle'],summary=data['summary'],
+    return dict(project=data['project'],branch=data.get('branch'),date=data.get('date'),subtitle=data['subtitle'],
                 actions=data.get('actions',[]),note=note,cards=cards)
 
 def main():
@@ -126,7 +125,6 @@ def main():
     model=combine(data,raw,a.approved_diffs or (live and verified),bool(a.comments or a.session or a.ocr_html or (live and verified)))
     if live:
         model['note']=status+' '+model['note'].replace('No verified OpenCodeReview session. ','')
-        model['summary'][-1][1]=model['note']
         print(status)
     a.output.mkdir(parents=True,exist_ok=True)
     html=a.output/(name+'.html')

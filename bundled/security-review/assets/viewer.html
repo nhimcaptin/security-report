@@ -150,7 +150,7 @@ function draw(){
  const jump=$('jump');jump.replaceChildren();el(jump,'option','Jump to an issue…').value='';$('detail').replaceChildren();$('detail').scrollTop=0;
  const shown=filtered.filter(x=>level==='ALL'||x.severity===level);$('total').textContent=shown.length+' of '+rows.filter(x=>!cat||x.category===cat).length+' review entries';
  jump.disabled=!shown.length;
- if(!shown.length)el($('detail'),'p',rows.length?'No matching entries. Reset filters to see all results.':'No review entries supplied. See the project summary.','muted');
+ if(!shown.length)el($('detail'),'p',rows.length?'No matching entries. Reset filters to see all results.':'No review entries supplied.','muted');
  shown.forEach((x,i)=>{el(jump,'option',x.id+' · '+x.location).value='issue-'+i;card(x,i)});
  syncFold();
  jump.onchange=()=>{if(!jump.value)return;const a=$(jump.value),d=a.querySelector('details');d.open=true;d.remember();syncFold();a.scrollIntoView({block:'start'});jump.value=''};
