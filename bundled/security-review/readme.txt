@@ -22,6 +22,6 @@ export SECURITY_REVIEW_OCR=1
 Ask Codex to run $security-review on the current project.
 The skill runs a preview, tests the connection and tool calls, then runs ocr scan.
 It merges accepted comments with existing evidence in one English HTML report.
-Default destination is D:\PDF\<project>.html or ~/Documents/PDF/<project>.html.
+Default destination is D:\Report-html\<project>.html or ~/Documents/Report-html/<project>.html.
 No PDF is generated. No suggested changes are applied.
 For manual imports or offline operation see references/ocr.md.

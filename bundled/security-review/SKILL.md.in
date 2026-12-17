@@ -10,7 +10,7 @@ Respond in the user's language. Produce one offline English HTML file only, with
 ## Establish provenance
 
 1. Record Git root, branch, full HEAD, local date and dirty state. Never switch branches automatically.
-2. Stage in a fresh temporary folder. After validation archive any old HTML under D:\PDF\archive\<timestamp> then publish D:\PDF\<project-folder>.html. Use ~/Documents/PDF when D: is unavailable.
+2. Stage in a fresh temporary folder. Create the destination directory if needed. After validation archive any old HTML under D:\Report-html\archive\<timestamp> then publish D:\Report-html\<project-folder>.html. Use ~/Documents/Report-html when D: is unavailable.
 3. Match each input to this snapshot. A branch change requires fresh evidence. For a translation or formatting request, reuse verified results and the original assessment date. Recheck HEAD and worktree before delivery.
 4. For authorized defensive checks, look for local tools under SECURITY_TOOLS_DIR, the sibling security-report/.tools/bin directory or PATH. Use local, trusted rule sets and offline data where available. Only the explicitly enabled server review below may transmit eligible source. Never upload credentials or private package names. Do not install project dependencies, run project scripts, test live keys or exploit findings. If evidence is unavailable, report the gap. Never invent results.
 

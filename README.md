@@ -6,7 +6,7 @@ Một lần chạy install.py cài ba skill Codex vào ba thư mục riêng tron
 |---|---|---|
 | $security-report | Tổng hợp đánh giá ban đầu, mặc định chỉ xét mã nguồn và lịch sử Git | D:\PDF |
 | $security-retest | Đọc lại tệp hiện tại và đối chiếu từng lỗi với PDF gốc | D:\PDF-TEST |
-| $security-review | Tổng hợp bằng chứng và nhận xét về chất lượng mã, kèm đề xuất sửa | D:\PDF\<project>.html |
+| $security-review | Tổng hợp bằng chứng và nhận xét về chất lượng mã, kèm đề xuất sửa | D:\Report-html\<project>.html |
 
 Mỗi PDF mang tên thư mục gốc dự án. Bản QA mới thay bản QA cũ sau khi kiểm tra. Bản gốc vẫn được giữ riêng. Nếu không có ổ D khả dụng, dùng PDF và PDF-TEST trong Documents. Không kết luận đã sửa chỉ vì mã nguồn thay đổi. Tester cần cung cấp bằng chứng kiểm thử tương ứng.
 

@@ -12,7 +12,7 @@ HƯỚNG DẪN CHO CODEX
 3. Script tạo ba thư mục ngang hàng trong CODEX_HOME/skills:
    security-report: báo cáo gốc, môi trường .venv dùng chung và bốn công cụ đã xác minh.
    security-retest: đối chiếu mã nguồn hiện tại với từng mục trong báo cáo gốc.
-   security-review: báo cáo HTML kèm đề xuất sửa, lưu tại D:\PDF hoặc Documents/PDF.
+   security-review: báo cáo HTML kèm đề xuất sửa, lưu tại D:\Report-html hoặc Documents/Report-html.
    Không xóa security-report khi còn dùng security-retest. Khi nâng cấp, tệp cũ khác nội dung được sao lưu trong CODEX_HOME/security-skill-backups. Nếu đích là repo Git riêng hoặc thư mục không nhận diện được, giữ nguyên và báo đường dẫn.
 
 4. Bộ cài dùng dự án Git tạm để tạo PDF gốc rồi đọc lại và tạo PDF QA. Bộ cài cũng kiểm tra HTML bằng dữ liệu mẫu. Không rà soát dự án thật trong lúc cài. Không gửi dữ liệu dự án ra ngoài. Nếu thiếu font, dùng REPORT_FONT_REGULAR và REPORT_FONT_BOLD trỏ đến cặp TTF hợp lệ. Không bỏ qua lỗi SHA-256. Chỉ báo thành công khi mã thoát 0, có dòng OK, cả ba SKILL.md và bốn công cụ Gitleaks, Opengrep, Trivy, OSV-Scanner đã xác minh. Cơ sở dữ liệu và bộ quy tắc có thể cần tải riêng khi sử dụng.
