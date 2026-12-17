@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Retest"
+  short_description: "Verify remediation evidence and publish the latest QA report"
+  default_prompt: "Use $security-retest to read the current working files again, compare each original finding with the source and regression evidence and publish the latest tester PDF."

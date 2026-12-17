@@ -1,10 +1,17 @@
-# Security Report
+# Security Report và Security Retest
 
-Skill cho Codex để tổng hợp kết quả rà soát bảo mật thành PDF tiếng Anh khổ A4 ngang. Mặc định chỉ xét mã nguồn và lịch sử Git. Skill hướng dẫn Codex xử lý bằng chứng. Script Python chỉ dựng PDF từ JSON đã lọc.
+Một lần chạy install.py cài hai skill Codex vào hai thư mục riêng trong CODEX_HOME/skills. Hai skill dùng chung Python trong security-report/.venv.
+
+| Skill | Công việc | Đầu ra mặc định |
+|---|---|---|
+| $security-report | Tổng hợp đánh giá ban đầu, mặc định chỉ xét mã nguồn và lịch sử Git | D:\PDF |
+| $security-retest | Đọc lại tệp hiện tại và đối chiếu từng lỗi với PDF gốc | D:\PDF-TEST |
+
+Mỗi PDF mang tên thư mục gốc dự án. Bản QA mới thay bản QA cũ sau khi kiểm tra. Bản gốc vẫn được giữ riêng. Nếu không có ổ D khả dụng, dùng PDF và PDF-TEST trong Documents. Không kết luận đã sửa chỉ vì mã nguồn thay đổi. Tester cần cung cấp bằng chứng kiểm thử tương ứng.
 
 ## Cài bằng một câu trong Codex
 
-Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài skill, chạy thử PDF và tự cài bốn công cụ.
+Mở thư mục repo đã clone hoặc giải nén, rồi nhập **Hãy đọc file readme.txt và cài.** Codex sẽ làm theo [readme.txt](readme.txt) để cài cả hai skill và bốn công cụ, rồi kiểm tra hai PDF trên một dự án Git tạm.
 
 ## Cài đặt thủ công
 
@@ -29,6 +36,16 @@ python3 "$skill/install.py"
 Nếu đặt CODEX_HOME, thay $HOME/.codex bằng đường dẫn đó. Mở phiên Codex mới trong dự án cần đánh giá. Khi dùng môi trường ảo, yêu cầu Codex chạy trình dựng PDF với Python trong .venv.
 
 ## Sử dụng
+
+Mở phiên Codex mới. Sau khi Dev sửa, giữ nguyên PDF gốc và chạy bước kiểm thử trước khi tạo lại đánh giá ban đầu.
+
+~~~text
+$security-retest Kiểm tra lại các lỗi trong báo cáo gốc và xuất PDF QA.
+~~~
+
+Bộ cài sao lưu các tệp khác nội dung khi cập nhật bản đã nhận diện vào CODEX_HOME/security-skill-backups. Không xóa skill security-report khi dùng security-retest. Mã nguồn skill tester nằm trong bundled/security-retest. Bộ cài đổi SKILL.md.in thành SKILL.md ở đích để Codex không nhận trùng skill.
+
+### Tạo báo cáo gốc
 
 ~~~text
 $security-report Tạo báo cáo PDF cho nhánh hiện tại từ kết quả rà soát bảo mật.
@@ -57,4 +74,4 @@ Trong thư mục skill đã clone, chạy git pull --ff-only rồi chạy lại 
 
 Chỉ tạo trang XSS khi có vị trí cần liệt kê. Nếu không có, ghi trạng thái đánh giá trong bảng tổng quan. Mỗi dòng mã cần rà soát có một hàng gồm mã tham chiếu, đường dẫn tệp, số dòng, mức độ, bằng chứng và trạng thái, lý do đánh giá, cách sửa và kiểm tra lại. Khi không đủ bằng chứng để xếp mức độ, bảng ghi UNRATED.
 
-Xem mẫu trong references/layout.md. Để kiểm thử trình dựng PDF, cài thêm PyMuPDF trong môi trường phát triển rồi chạy python tests/test_xss.py.
+Xem mẫu trong references/layout.md. Để kiểm thử trình dựng PDF, chạy trong môi trường đã cài đặt bằng lệnh python tests/test_xss.py.
